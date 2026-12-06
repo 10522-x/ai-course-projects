@@ -1,0 +1,14 @@
+{
+  "AppVersion": "1.0.0.0",
+  "Title": "风吹草海 · 阿勒泰放羊画卷 & 番茄钟",
+  "Thumbnail": "assets/meadow_bg.jpg",
+  "Preview": "assets/meadow_bg.jpg",
+  "Desc": "宫崎骏水彩风 360° 无缝阿勒泰草原动态壁纸，60 只写意羊群与牧羊犬自动游牧转场，支持四档天色、星河毡房灯火、鼠标划风放羊与极简禅意番茄钟。",
+  "Author": "Altai Living Meadow",
+  "License": "MIT",
+  "Contact": "",
+  "Type": 1,
+  "FileName": "index.html",
+  "Arguments": "",
+  "IsAbsolutePath": false
+}

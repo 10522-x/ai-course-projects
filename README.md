@@ -8,6 +8,7 @@
 | 本地语音识别字幕项目 | [一键部署开源语音识别模型](https://www.bilibili.com/video/BV13pWd6uEuH) | [local-funasr-subtitle-workbench](local-funasr-subtitle-workbench/) | Windows 本地 FunASR 工具；模型需要自行下载 |
 | 逗猫小程序 | [小白用 AI 做小程序（上）](https://www.bilibili.com/video/BV18x4g6JExM) / [下](https://www.bilibili.com/video/BV1vT4B6KE3W) | [cat-mini-program](cat-mini-program/) | 微信小程序源码，配置使用 `touristappid` |
 | 棉花娃娃小家 | [用 Vibe Coding 做棉花娃娃小家](https://www.bilibili.com/video/BV1wyxL6UEMd) | [cotton-doll-home](cotton-doll-home/) | Three.js 互动玩偶屋，含三版角色对照 |
+| 风吹草海 | 课程对应视频待确认 | [altai-sheep](altai-sheep/) | 阿勒泰动态桌面壁纸与牧羊番茄钟，原生 WebGL / Canvas / Web Audio |
 
 ## 使用前
 

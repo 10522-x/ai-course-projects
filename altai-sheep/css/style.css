@@ -1,0 +1,343 @@
+/* ==========================================================================
+   《风吹草海 · 阿勒泰宫崎骏画卷》—— 动态桌面壁纸 & 禅意牧羊番茄钟
+   ========================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #1b3b5c;
+  font-family: "Noto Serif SC", "Songti SC", "PingFang SC", Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+#bg-webgl,
+#life-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+}
+
+#bg-webgl { z-index: 0; }
+#life-canvas { z-index: 1; cursor: default; touch-action: none; }
+
+.film-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 48%, transparent 66%, rgba(10, 18, 30, 0.24) 100%);
+}
+
+/* 开屏预载器 */
+#preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: linear-gradient(180deg, #2b6ca8 0%, #7cb8dc 54%, #7ead68 100%);
+  color: #fffdf8;
+  transition: opacity 850ms cubic-bezier(0.22, 1, 0.36, 1), visibility 850ms;
+}
+
+#preloader.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-title {
+  font-size: 24px;
+  letter-spacing: 0.36em;
+  text-indent: 0.36em;
+  font-weight: 500;
+  text-shadow: 0 2px 14px rgba(14, 34, 52, 0.28);
+}
+
+.loader-sub {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  opacity: 0.85;
+}
+
+/* 电影开场云海题字轻雾 */
+#opening-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 18vh;
+  gap: 10px;
+  opacity: 0;
+  transition: opacity 1400ms cubic-bezier(0.22, 1, 0.36, 1), transform 2200ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(10px);
+}
+
+#opening-veil.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.opening-title {
+  font-size: clamp(28px, 4.2vw, 48px);
+  font-weight: 500;
+  letter-spacing: 0.42em;
+  text-indent: 0.42em;
+  color: rgba(255, 253, 246, 0.94);
+  text-shadow: 0 4px 28px rgba(18, 42, 68, 0.38), 0 1px 2px rgba(14, 32, 54, 0.35);
+}
+
+.opening-sub {
+  font-size: 13px;
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+  color: rgba(255, 250, 236, 0.78);
+  text-shadow: 0 2px 14px rgba(16, 36, 58, 0.36);
+}
+
+/* 禅意牧羊番茄钟浮标（极致轻薄透明，绝不挡住宫崎骏远景） */
+.pomo-dock {
+  position: fixed;
+  top: 26px;
+  left: 50%;
+  transform: translateX(-50%) translateY(0);
+  z-index: 16;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 196px;
+  padding: 12px 22px 11px;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 250, 238, 0.28);
+  background: rgba(16, 28, 40, 0.26);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: rgba(255, 252, 244, 0.95);
+  box-shadow: 0 8px 32px rgba(10, 20, 34, 0.16);
+  transition: opacity 420ms ease, transform 420ms cubic-bezier(0.22, 1, 0.36, 1), background 260ms ease, border-color 260ms ease;
+}
+
+.pomo-dock.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(-14px);
+}
+
+.pomo-dock:hover {
+  background: rgba(16, 28, 40, 0.44);
+  border-color: rgba(255, 240, 198, 0.46);
+}
+
+.pomo-dock.is-break {
+  border-color: rgba(255, 214, 134, 0.55);
+  background: rgba(46, 34, 22, 0.32);
+}
+
+.pomo-main {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.pomo-time {
+  background: none;
+  border: none;
+  color: inherit;
+  font-family: "Noto Serif SC", Georgia, serif;
+  font-variant-numeric: tabular-nums;
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  cursor: pointer;
+  text-shadow: 0 2px 12px rgba(10, 20, 34, 0.28);
+  transition: opacity 180ms ease;
+}
+
+.pomo-time:hover {
+  opacity: 0.82;
+}
+
+.pomo-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.pomo-phase {
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: rgba(255, 248, 232, 0.86);
+}
+
+.pomo-dots {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 6px;
+}
+
+.pomo-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 228, 156, 0.88);
+  box-shadow: 0 0 6px rgba(255, 224, 140, 0.6);
+}
+
+.pomo-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 0;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 260ms ease, opacity 240ms ease, margin-top 240ms ease;
+}
+
+.pomo-dock:hover .pomo-actions,
+.pomo-dock.is-paused .pomo-actions {
+  margin-top: 9px;
+  max-height: 32px;
+  opacity: 1;
+}
+
+.pomo-btn {
+  padding: 3px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 250, 238, 0.28);
+  background: rgba(255, 252, 244, 0.08);
+  color: rgba(255, 252, 244, 0.9);
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: background 180ms ease, border-color 180ms ease;
+}
+
+.pomo-btn:hover {
+  background: rgba(255, 248, 224, 0.22);
+  border-color: rgba(255, 232, 174, 0.72);
+}
+
+.pomo-btn.primary {
+  background: rgba(255, 222, 148, 0.22);
+  border-color: rgba(255, 228, 162, 0.65);
+}
+
+.pomo-bar {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(255, 250, 240, 0.14);
+  overflow: hidden;
+}
+
+.pomo-bar > span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, rgba(255, 244, 200, 0.6), rgba(255, 222, 134, 0.96));
+  transition: width 600ms linear;
+}
+
+/* 极轻盈状态微提示 */
+.whisper-toast {
+  position: fixed;
+  bottom: 78px;
+  right: 24px;
+  z-index: 18;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(16, 26, 38, 0.44);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 250, 236, 0.24);
+  color: rgba(255, 252, 244, 0.92);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 320ms ease, transform 320ms ease;
+}
+
+.whisper-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 右下角四枚微透明圆键（桌面壁纸态几乎隐形，悬停丝滑显露） */
+.corner-controls {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  opacity: 0.28;
+  transition: opacity 280ms ease;
+}
+
+.corner-controls:hover {
+  opacity: 1;
+}
+
+.icon-dot {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 252, 244, 0.4);
+  background: rgba(16, 28, 38, 0.3);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #fffaf0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+}
+
+.icon-dot:hover {
+  transform: translateY(-2px);
+  background: rgba(20, 34, 48, 0.58);
+  border-color: rgba(255, 224, 152, 0.9);
+}
+
+.icon-dot.active {
+  background: rgba(255, 198, 108, 0.34);
+  border-color: rgba(255, 228, 160, 0.95);
+}
+
+.icon-dot:focus-visible {
+  outline: 2px solid #ffe098;
+  outline-offset: 2px;
+}
+
+.icon-dot svg {
+  width: 16px;
+  height: 16px;
+}

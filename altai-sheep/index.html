@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>风吹草海 · 阿勒泰宫崎骏画卷与牧羊番茄钟</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=20261202" />
+</head>
+<body>
+  <div id="preloader" role="status" aria-live="polite">
+    <div class="loader-title">风吹草海</div>
+    <div class="loader-sub" id="loader-sub">正在展开阿勒泰水彩长卷……</div>
+  </div>
+
+  <!-- Layer 1: Native WebGL Multi-Plane Living Ghibli Panorama (4-Time-of-Day, Stars, Yurt Lanterns, Creek Shimmer) -->
+  <canvas id="bg-webgl" aria-hidden="true"></canvas>
+  <!-- Layer 2: Infinite World Painterly Flock, Collie, Fireflies, Yurt Smoke, Birds & 1.32x Foreground Grass -->
+  <canvas id="life-canvas" aria-label="宫崎骏水彩原画级阿勒泰无限长卷与牧羊画布"></canvas>
+  <div class="film-vignette" aria-hidden="true"></div>
+
+  <!-- 电影开场题字轻雾层（3.5 秒云海降落结束后自然消散） -->
+  <div id="opening-veil" aria-hidden="true">
+    <div class="opening-title">风吹草海</div>
+    <div class="opening-sub">阿勒泰 · 游牧画卷</div>
+  </div>
+
+  <!-- 禅意牧羊番茄钟浮标（默认隐藏，按 T 或右下角钟表键呼出；专注时羊群慢牧，歇息时欢快转场） -->
+  <div id="pomo-dock" class="pomo-dock hidden" role="region" aria-label="阿勒泰牧羊番茄钟">
+    <div class="pomo-main">
+      <button class="pomo-time" id="pomo-time-btn" title="点击切换专注时长 (25 / 45 / 15 分钟)">25:00</button>
+      <div class="pomo-meta">
+        <span class="pomo-phase" id="pomo-phase">牧草专注</span>
+        <span class="pomo-dots" id="pomo-dots" title="今日完成专注轮次"></span>
+      </div>
+    </div>
+    <div class="pomo-actions">
+      <button class="pomo-btn primary" id="pomo-toggle" title="开始或暂停">开始</button>
+      <button class="pomo-btn" id="pomo-switch" title="切换专注 / 转场歇息">歇息</button>
+      <button class="pomo-btn" id="pomo-reset" title="重置计时">重置</button>
+    </div>
+    <div class="pomo-bar"><span id="pomo-progress"></span></div>
+  </div>
+
+  <!-- 极轻盈状态微提示（切换天色 / 截图明信片 / 番茄钟完成时淡现 2 秒即散） -->
+  <div id="whisper-toast" class="whisper-toast" aria-live="polite"></div>
+
+  <!-- 极简右下角四枚微透明圆键（常态半隐，悬停清晰） -->
+  <div class="corner-controls">
+    <button class="icon-dot" id="btn-mood" title="切换天色：自动 / 午后 / 落日 / 星河夜牧 / 晨雾 (空格)" aria-label="切换天色">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.5"/>
+        <line x1="12" y1="2.5" x2="12" y2="5"/>
+        <line x1="12" y1="19" x2="12" y2="21.5"/>
+        <line x1="4.9" y1="4.9" x2="6.7" y2="6.7"/>
+        <line x1="17.3" y1="17.3" x2="19.1" y2="19.1"/>
+        <line x1="2.5" y1="12" x2="5" y2="12"/>
+        <line x1="19" y1="12" x2="21.5" y2="12"/>
+        <line x1="4.9" y1="19.1" x2="6.7" y2="17.3"/>
+        <line x1="17.3" y1="6.7" x2="19.1" y2="4.9"/>
+      </svg>
+    </button>
+
+    <button class="icon-dot" id="btn-pomo" title="打开 / 收起牧羊番茄钟 (T)" aria-label="牧羊番茄钟">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="12" cy="13" r="8"/>
+        <polyline points="12 9 12 13 15 14.8"/>
+        <line x1="9.5" y1="2.5" x2="14.5" y2="2.5"/>
+      </svg>
+    </button>
+
+    <button class="icon-dot" id="btn-audio" title="开启 / 关闭草原微风与牧铃 (M)" aria-label="草原微风开关">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+      </svg>
+    </button>
+
+    <button class="icon-dot" id="btn-postcard" title="保存阿勒泰水彩明信片 (P)" aria-label="保存明信片截图">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h2l1.2-1.8h4.6L15.5 5h2A2.5 2.5 0 0 1 20 7.5v9A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5v-9z"/>
+        <circle cx="12" cy="12" r="3.2"/>
+      </svg>
+    </button>
+  </div>
+
+  <script src="assets/pano_meta.js?v=20261202"></script>
+  <script src="js/audio.js?v=20261202"></script>
+  <script src="js/living_meadow.js?v=20261202"></script>
+</body>
+</html>

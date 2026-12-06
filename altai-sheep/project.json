@@ -1,0 +1,76 @@
+{
+  "contentrating": "Everyone",
+  "description": "一幅会呼吸的阿勒泰宫崎骏水彩长卷动态壁纸：四平面视差雪山云海与三段无缝草原（孤树坡、松林碧溪、哈萨克毡房），60只写意羊群与牧羊犬自动转场漫游，支持晨雾/午后/落日/星河夜牧四档天色、点击互动放羊与极简禅意番茄钟。",
+  "file": "index.html",
+  "general": {
+    "properties": {
+      "timemode": {
+        "index": 0,
+        "order": 100,
+        "text": "天色时段",
+        "type": "combo",
+        "value": "auto",
+        "options": [
+          { "label": "自动跟随本地时间", "value": "auto" },
+          { "label": "晴空午后", "value": "afternoon" },
+          { "label": "落日金风", "value": "sunset" },
+          { "label": "星河夜牧（毡房暖灯 + 萤火虫）", "value": "night" },
+          { "label": "晨雾清晓", "value": "morning" }
+        ]
+      },
+      "showpomodoro": {
+        "index": 1,
+        "order": 101,
+        "text": "显示禅意牧羊番茄钟",
+        "type": "bool",
+        "value": false
+      },
+      "focusminutes": {
+        "index": 2,
+        "order": 102,
+        "text": "番茄钟专注时长（分钟）",
+        "type": "combo",
+        "value": "25",
+        "options": [
+          { "label": "15 分钟（轻专注）", "value": "15" },
+          { "label": "25 分钟（标准番茄）", "value": "25" },
+          { "label": "45 分钟（深度心流）", "value": "45" },
+          { "label": "60 分钟（长时写作）", "value": "60" }
+        ]
+      },
+      "camspeed": {
+        "index": 3,
+        "order": 103,
+        "text": "游牧转场速度",
+        "type": "slider",
+        "min": 0.4,
+        "max": 2.0,
+        "fraction": true,
+        "precision": 2,
+        "step": 0.1,
+        "value": 1.0
+      },
+      "soundenabled": {
+        "index": 4,
+        "order": 104,
+        "text": "开启草原微风与牧铃",
+        "type": "bool",
+        "value": false
+      },
+      "volume": {
+        "index": 5,
+        "order": 105,
+        "text": "声音音量",
+        "type": "slider",
+        "min": 0,
+        "max": 100,
+        "editable": true,
+        "value": 80
+      }
+    }
+  },
+  "preview": "assets/meadow_bg.jpg",
+  "tags": ["Landscape", "Relaxing", "Nature", "Anime", "Interactive"],
+  "title": "风吹草海 · 阿勒泰放羊画卷 & 番茄钟",
+  "type": "web"
+}

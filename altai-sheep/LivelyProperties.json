@@ -1,0 +1,42 @@
+{
+  "timemode": {
+    "type": "dropdown",
+    "value": 0,
+    "text": "天色时段",
+    "items": ["自动跟随本地时间", "晴空午后", "落日金风", "星河夜牧", "晨雾清晓"]
+  },
+  "showpomodoro": {
+    "type": "checkbox",
+    "value": false,
+    "text": "显示禅意牧羊番茄钟"
+  },
+  "focusminutes": {
+    "type": "slider",
+    "min": 15,
+    "max": 60,
+    "step": 5,
+    "value": 25,
+    "text": "番茄钟专注时长（分钟）"
+  },
+  "camspeed": {
+    "type": "slider",
+    "min": 40,
+    "max": 200,
+    "step": 10,
+    "value": 100,
+    "text": "游牧转场速度（%）"
+  },
+  "soundenabled": {
+    "type": "checkbox",
+    "value": false,
+    "text": "开启草原微风与牧铃"
+  },
+  "volume": {
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "step": 5,
+    "value": 80,
+    "text": "声音音量（%）"
+  }
+}
